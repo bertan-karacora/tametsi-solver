@@ -14,15 +14,22 @@ pip install opencv-python numpy python-sat
 Requires additional steps to make the template matching work.
 
 1. Take a screenshot (a PNG of the game window).
+   
+   ![screenshot_example.png](docs/screenshot_example.png)
+
 2. Run
 
     ```bash
     python solve.py learn screenshot.png
     ```
 
-    It saves a picture called `tametsi_glyphs.png` with every symbol it doesn't recognize yet. Open it and answer the prompts in the terminal, one label per symbol:
+    It saves a picture called `tametsi_glyphs.png` with every symbol it doesn't recognize yet.
 
-    -  a plain number, like `3` (this covers cell clues, row/column hints and the numbers in the top right)
+    ![tametsi_glyphs.png](docs/tametsi_glyphs.png)
+
+    Open it and answer the prompts in the terminal, one label per symbol:
+
+    - a plain number, like `3` (this covers cell clues, row/column hints and the numbers in the top right)
     - `qmark` for the `?` on a revealed cell
     - `none` for anything that should be ignored
     - `topo-square8` for the topology symbol in the top right. The other options are `topo-hex`, `topo-square4` and `topo-r2.3`, where 2.3 is how many cell spacings away a neighbor can be.
@@ -38,6 +45,10 @@ python solve.py next screenshot.png
 ```
 
 You get a list of safe cells and mines (with pixel positions) and one suggested move. It also writes `tametsi_result.png` (green = safe, red = mine, yellow ring = the suggestion) and `tametsi_scan.png`, which shows what the script thought it saw. Have a look at that one if an answer seems off.
+
+![tametsi_scan.png](docs/tametsi_scan.png)
+
+![tametsi_result.png](docs/tametsi_result.png)
 
 Only vision:
 

@@ -20,13 +20,13 @@ LABEL_RE = re.compile(r"\d+|none|qmark|topo-(?:hex|square4|square8|r\d+(?:\.\d+)
 
 DEFAULT_CONFIG = {
     "tolerance": 20,  # colour difference still counted as the same fill colour
-    "match_threshold": 0.08,  # max glyph distance (0 identical, 1 disjoint)
+    "match_threshold": 0.1,  # max glyph distance (0 identical, 1 disjoint)
     "topology": "auto",  # auto = topology symbol, else geometry guess
     "radius": None,  # force a neighbour distance factor
     "roi": None,  # [x, y, w, h] only look here for cells
-    "hud_region": [0.6, 0.0, 1.0, 0.5],  # fractions x0,y0,x1,y1 of the screen
+    "hud_region": [0.85, 0.05, 1.0, 0.4],  # fractions x0,y0,x1,y1 of the screen
     "numbers_count_down": True,
-    "hint_reach": 2.5,  # max distance (in cell spacings) from a hint to its line
+    "hint_reach": 1.0,  # max distance (in cell spacings) from a hint to its line
     "hidden": [],  # optional manual hidden colours (RGB list) overriding auto
     "revealed": None,  # RGB, remembered automatically
     "flagged": None,  # RGB, remembered automatically
